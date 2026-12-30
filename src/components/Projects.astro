@@ -125,14 +125,16 @@ const projects = [
           <h3 class="font-bold text-lg sm:text-xl font-headline-md text-primary">
             {proj.title}
           </h3>
-          <a
-            href={proj.link}
-            class="sketch-link text-primary hover:text-secondary active:scale-90 p-1"
-            aria-label={`View ${proj.title}`}
-            {...(proj.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
-            <span class="material-symbols-outlined text-xl">open_in_new</span>
-          </a>
+          {proj.link && proj.link !== '#' && (
+            <a
+              href={proj.link}
+              class="sketch-link text-primary hover:text-secondary active:scale-90 p-1"
+              aria-label={`View ${proj.title}`}
+              {...(proj.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <span class="material-symbols-outlined text-xl">open_in_new</span>
+            </a>
+          )}
         </div>
 
         <p class="text-xs sm:text-sm text-on-surface-variant mb-4 leading-relaxed">
