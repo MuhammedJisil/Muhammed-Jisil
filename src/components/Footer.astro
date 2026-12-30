@@ -1,0 +1,73 @@
+---
+// Footer.astro - Responsive tactile notebook footer with authentic brand icons
+import SocialIcon from './SocialIcon.astro';
+
+const currentYear = new Date().getFullYear();
+const whatsappNumber = "+918304804115"; // Replace with your WhatsApp number
+const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent("Hi Muhammed Jisil, I checked out your portfolio and would like to connect!")}`;
+---
+
+<footer
+  class="bg-transparent text-on-surface-variant font-label-sm text-label-sm italic w-full mt-auto py-8 sm:py-12 border-t border-dotted border-outline-variant/60 relative z-10"
+>
+  <div class="flex flex-col md:flex-row justify-between items-center max-w-5xl mx-auto pl-[36px] sm:pl-[52px] md:pl-[104px] pr-5 sm:pr-8 md:pr-12 gap-6 text-center md:text-left">
+    <!-- Brand / Tagline -->
+    <div class="flex flex-col items-center md:items-start gap-1">
+      <a href="#hero" class="font-headline-md text-lg sm:text-xl md:text-2xl not-italic rotate-1 text-primary hover:rotate-0 transition-transform inline-block">
+        Muhammed Jisil
+      </a>
+      <p class="text-[11px] sm:text-xs text-on-surface-variant">
+        Hand-crafted with logic and pixels. &copy; {currentYear}
+      </p>
+    </div>
+
+    <!-- Only: GitHub, LinkedIn, Instagram, WhatsApp -->
+    <div class="flex gap-3 sm:gap-4 not-italic -rotate-1 items-center justify-center">
+      <a
+        class="text-on-surface-variant hover:text-primary hover:scale-110 active:scale-95 transition-all p-1.5 rounded-sm hover:bg-surface-container/60"
+        href="https://github.com/MuhammedJisil"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <SocialIcon name="github" class="w-4 h-4" />
+      </a>
+      <a
+        class="text-on-surface-variant hover:text-primary hover:scale-110 active:scale-95 transition-all p-1.5 rounded-sm hover:bg-surface-container/60"
+        href="https://www.linkedin.com/in/muhammedjisilvt/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <SocialIcon name="linkedin" class="w-4 h-4 text-[#0077b5]" />
+      </a>
+      <a
+        class="text-on-surface-variant hover:text-primary hover:scale-110 active:scale-95 transition-all p-1.5 rounded-sm hover:bg-surface-container/60"
+        href="https://www.instagram.com/jisilll_/?hl=en"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <SocialIcon name="instagram" class="w-4 h-4 text-[#e4405f]" />
+      </a>
+      <a
+        class="text-on-surface-variant hover:text-[#25D366] hover:scale-110 active:scale-95 transition-all p-1.5 rounded-sm hover:bg-surface-container/60"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+      >
+        <SocialIcon name="whatsapp" class="w-4 h-4 text-[#25D366]" />
+      </a>
+    </div>
+
+    <!-- Bottom Links -->
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs not-italic">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#hero">Back to top ↑</a>
+      <span class="text-outline-variant hidden sm:inline">•</span>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+      <span class="text-outline-variant hidden sm:inline">•</span>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#contact">Colophon</a>
+    </div>
+  </div>
+</footer>

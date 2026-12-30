@@ -1,0 +1,60 @@
+---
+// Services.astro - Responsive tactile note cards for services & capabilities
+const services = [
+  {
+    icon: 'laptop_mac',
+    title: 'Website Development',
+    description: 'Crafting responsive, high-speed, and SEO-optimized web applications with modern frameworks, pixel-perfect design, and seamless user experiences.',
+    rotation: 'rotate-0 sm:-rotate-1 hover:rotate-1',
+    tapeClass: 'left-1/2 -translate-x-1/2 w-10 sm:w-12 h-4 sm:h-5 tape',
+  },
+  {
+    icon: 'smartphone',
+    title: 'App Development',
+    description: 'Building cross-platform and mobile applications with intuitive UI, smooth 60fps animations, real-time data sync, and offline capabilities.',
+    rotation: 'rotate-0 sm:rotate-2 hover:-rotate-1 mt-3 sm:mt-0',
+    tapeClass: 'left-4 sm:left-6 w-10 sm:w-12 h-4 sm:h-5 tape-alt',
+  },
+  {
+    icon: 'terminal',
+    title: 'Custom Software',
+    description: 'Engineering tailored backend systems, robust API infrastructure, automated workflows, and scalable software tailored to your exact business logic.',
+    rotation: 'rotate-0 sm:-rotate-2 hover:rotate-2 mt-3 sm:mt-0',
+    tapeClass: 'right-4 sm:right-6 w-10 sm:w-12 h-4 sm:h-5 tape',
+  },
+];
+---
+
+<section id="services" class="mb-16 md:mb-24 max-w-5xl animate-on-scroll delay-200 scroll-mt-28 w-full">
+  <div class="mb-6 sm:mb-8">
+    <h2 class="font-headline-md text-xl sm:text-2xl md:text-3xl text-primary -rotate-1 sm:-rotate-2 inline-block font-bold">
+      The tools in my stack
+    </h2>
+    <svg class="w-48 sm:w-60 h-3 text-primary-fixed-dim pointer-events-none -mt-1" preserveAspectRatio="none" viewBox="0 0 100 10">
+      <path class="opacity-80" d="M0,8 Q50,2 100,8" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+    </svg>
+    <p class="font-body-md text-xs sm:text-sm text-on-surface-variant mt-1">Core services & engineering capabilities</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+    {services.map((service, index) => (
+      <div
+        class={`sketch-card bg-surface-bright p-5 sm:p-6 hand-drawn-border shadow-[3px_3px_0px_0px_rgba(0,0,0,0.08)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] ${service.rotation} transition-transform duration-300 relative group`}
+        style={`--focus-rotate: ${index % 2 === 0 ? '1deg' : '-1deg'};`}
+      >
+        <!-- Tape Element -->
+        <div class={`absolute -top-2.5 ${service.tapeClass} z-20`}></div>
+
+        <span class="sketch-icon material-symbols-outlined text-3xl sm:text-4xl mb-3 sm:mb-4 text-primary group-hover:scale-110 transition-transform inline-block">
+          {service.icon}
+        </span>
+        <h3 class="font-bold text-lg sm:text-xl mb-2 font-headline-md text-primary">
+          {service.title}
+        </h3>
+        <p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+          {service.description}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

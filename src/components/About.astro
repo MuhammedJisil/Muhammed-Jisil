@@ -1,0 +1,41 @@
+---
+// About.astro - Responsive story & background note card
+---
+
+<section id="about" class="mb-16 md:mb-24 max-w-4xl animate-on-scroll delay-100 scroll-mt-28">
+  <h2 class="font-headline-md text-xl sm:text-2xl md:text-3xl text-primary -rotate-1 mb-6 relative inline-block font-bold">
+    So, who's behind the code?
+    <svg class="absolute -bottom-2 left-0 w-full h-3 text-secondary pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 10">
+      <path class="opacity-60" d="M0,5 Q50,0 100,5" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+    </svg>
+  </h2>
+
+  <!-- Paper Sheet Card -->
+  <div
+    class="sketch-card bg-surface-container-lowest p-5 sm:p-7 md:p-8 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] rotate-0.5 sm:rotate-1 relative transition-transform hover:rotate-0 duration-300"
+    style="--focus-rotate: -0.5deg;"
+  >
+    <!-- Tape Element at top right -->
+    <div class="absolute -top-3 right-6 sm:right-8 w-12 sm:w-14 h-5 sm:h-6 tape-alt z-20"></div>
+
+    <p class="font-body-md text-sm sm:text-base md:text-lg text-on-surface-variant leading-relaxed mb-6">
+      I'm a software engineer who believes the best applications start with clean, robust architecture. I've spent the last decade turning caffeine-fueled brainstorms into scalable digital products. When I'm not debugging, I'm probably exploring new frameworks or looking for the most efficient way to solve a problem.
+    </p>
+
+    <!-- Responsive stats inside card -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-dashed border-outline-variant/60 font-label-sm text-xs sm:text-sm">
+      <div class="flex flex-col">
+        <span class="text-on-surface-variant/70 uppercase text-[10px] sm:text-xs">Experience</span>
+        <span class="font-bold text-primary text-sm sm:text-base">1+ Years</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-on-surface-variant/70 uppercase text-[10px] sm:text-xs">Focus</span>
+        <span class="font-bold text-primary text-sm sm:text-base">Full-Stack & UX</span>
+      </div>
+      <div class="flex flex-col col-span-2 sm:col-span-1">
+        <span class="text-on-surface-variant/70 uppercase text-[10px] sm:text-xs">Location</span>
+        <span class="font-bold text-primary text-sm sm:text-base"> Kerala, India</span>
+      </div>
+    </div>
+  </div>
+</section>

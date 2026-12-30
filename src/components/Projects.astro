@@ -1,0 +1,141 @@
+---
+// Projects.astro - Selected works section with 6 sketch preview cards
+import { Image } from 'astro:assets';
+import reviveAppImg from '../assets/reviveapp.png';
+import mosqueImg from '../assets/mosque.webp';
+import attarImg from '../assets/attar.webp';
+import rangewayImg from '../assets/rangeway.webp';
+import ashiqImg from '../assets/ashiq.webp';
+import amaniImg from '../assets/amani.webp';
+
+const projects = [
+  {
+    title: 'Revive Gym Management App',
+    description: 'A dashboard I built for running a gym day to day. Staff can add, edit and remove members, watch live activity, and keep an eye on who\'s membership is active or about to expire.',
+    image: reviveAppImg,
+    tags: ['React', 'Tailwind', 'Node.js', 'Express', 'PostgreSQL'],
+    rotation: 'rotate-0 sm:-rotate-1 hover:-translate-y-1',
+    tapePos: 'left-6 sm:left-8 w-14 sm:w-16 h-5 sm:h-6 tape',
+    badge: 'v2.4',
+    link: '#',
+  },
+  {
+    title: 'Masjid Al Noor ERP',
+    description: 'An ERP for running a mosque and its finances. It tracks Mahallu subscriptions, madrasa fees, staff payroll and daily food duty, and the ledgers can be exported to PDF or Excel in one click.',
+    image: mosqueImg,
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'jsPDF'],
+    rotation: 'rotate-0 sm:rotate-1 hover:-translate-y-1',
+    tapePos: 'right-6 sm:right-8 w-14 sm:w-16 h-5 sm:h-6 tape-alt',
+    badge: 'ERP',
+    link: '#',
+  },
+  {
+    title: 'Attar Travels Booking System',
+    description: 'A booking and CRM tool for a travel agency. It handles flights, visas, passports and courier in one place, counts down to each traveller\'s departure date, sends passengers WhatsApp updates, and prints tax invoices.',
+    image: attarImg,
+    tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
+    rotation: 'rotate-0 sm:-rotate-1 hover:-translate-y-1',
+    tapePos: 'left-8 sm:left-10 w-14 sm:w-16 h-5 sm:h-6 tape',
+    badge: 'CRM',
+    link: '#',
+  },
+  {
+    title: 'Rangeway Auto Upgrades',
+    description: 'The website for a car restyling and detailing studio in Kerala. It has a dark, magazine-style look with angled corners, and before/after sliders so visitors can drag across and see the work.',
+    image: rangewayImg,
+    tags: ['Web Design', 'Responsive', 'Before/After Slider'],
+    rotation: 'rotate-0 sm:rotate-1 hover:-translate-y-1',
+    tapePos: 'right-8 sm:right-10 w-14 sm:w-16 h-5 sm:h-6 tape-alt',
+    badge: 'Live',
+    link: 'https://www.rangeway.in/',
+  },
+  {
+    title: 'Mohammed Ashiq KT Portfolio',
+    description: 'A portfolio site for a Google-certified digital marketer and multimedia creator. It lays out his services, shows client feedback, and is built to turn visitors into enquiries.',
+    image: ashiqImg,
+    tags: ['Astro', 'Tailwind CSS', 'TypeScript', 'Responsive', 'SEO'],
+    rotation: 'rotate-0 sm:-rotate-1 hover:-translate-y-1',
+    tapePos: 'left-6 sm:left-8 w-14 sm:w-16 h-5 sm:h-6 tape',
+    badge: 'Live',
+    link: 'https://portfolio-of-ashiq-eight.vercel.app',
+  },
+  {
+    title: 'AMANI KL10 Artist Portfolio',
+    description: 'The official site for Indian DJ and producer AMANI KL10. It has a dark look, animations that play as you scroll, a section for his releases, and links out to the music platforms.',
+    image: amaniImg,
+    tags: ['Astro', 'React', 'Tailwind CSS', 'Framer Motion'],
+    rotation: 'rotate-0 sm:rotate-1 hover:-translate-y-1',
+    tapePos: 'right-6 sm:right-8 w-14 sm:w-16 h-5 sm:h-6 tape-alt',
+    badge: 'Live',
+    link: 'https://amani-zeta.vercel.app/',
+  },
+];
+---
+
+<section id="projects" class="mb-16 md:mb-24 max-w-5xl animate-on-scroll delay-300 scroll-mt-28 w-full">
+  <!-- Section Title -->
+  <div class="mb-6 sm:mb-8">
+    <h2 class="font-headline-md text-xl sm:text-2xl md:text-3xl text-primary rotate-1 relative inline-block font-bold">
+      A peek at the pages
+      <svg class="absolute -bottom-2 left-0 w-full h-3.5 sm:h-4 text-error pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 10">
+        <path class="opacity-60" d="M0,5 Q50,0 100,5" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+      </svg>
+    </h2>
+    <p class="font-body-md text-xs sm:text-sm text-on-surface-variant mt-1">Some of the things I've built</p>
+  </div>
+
+  <!-- Project Grid Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+    {projects.map((proj, index) => (
+      <div
+        class={`sketch-card bg-surface-container-lowest p-4 sm:p-5 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] ${proj.rotation} transition-all duration-300 relative group`}
+        style={`--focus-rotate: ${index % 2 === 0 ? '-0.6deg' : '0.6deg'};`}
+      >
+        <!-- Tape Element -->
+        <div class={`absolute -top-3 ${proj.tapePos} z-20`}></div>
+
+        <!-- Project Image -->
+        <div class="w-full h-40 sm:h-48 md:h-52 bg-surface-dim mb-4 hand-drawn-border flex flex-col items-center justify-center overflow-hidden relative group-hover:bg-surface-container-high transition-colors">
+          <Image
+            src={proj.image}
+            alt={`${proj.title} preview`}
+            width={640}
+            height={416}
+            class="sketch-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+
+          <span class="absolute top-2 right-2 font-label-sm text-[10px] sm:text-[11px] bg-surface-container-lowest/90 px-2 py-0.5 hand-drawn-border-sm text-primary">
+            {proj.badge}
+          </span>
+        </div>
+
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-bold text-lg sm:text-xl font-headline-md text-primary">
+            {proj.title}
+          </h3>
+          <a
+            href={proj.link}
+            class="sketch-link text-primary hover:text-secondary active:scale-90 p-1"
+            aria-label={`View ${proj.title}`}
+            {...(proj.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <span class="material-symbols-outlined text-xl">open_in_new</span>
+          </a>
+        </div>
+
+        <p class="text-xs sm:text-sm text-on-surface-variant mb-4 leading-relaxed">
+          {proj.description}
+        </p>
+
+        <!-- Tech tags -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-dashed border-outline-variant/50">
+          {proj.tags.map((tag) => (
+            <span class="font-label-sm text-[11px] sm:text-xs px-2 py-0.5 bg-surface-container-low border border-primary/20 rounded-sm text-on-surface-variant">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

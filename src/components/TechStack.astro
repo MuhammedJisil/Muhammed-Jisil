@@ -1,0 +1,54 @@
+---
+// TechStack.astro - Responsive infinite looping marquee with hand-drawn skill badges
+const skills = [
+  { name: 'JavaScript', icon: 'code', rot: 'rotate-1' },
+  { name: 'TypeScript', icon: 'data_object', rot: '-rotate-1' },
+  { name: 'React', icon: 'view_quilt', rot: 'rotate-2' },
+  { name: 'Next.js', icon: 'speed', rot: '-rotate-2' },
+  { name: 'Astro', icon: 'rocket_launch', rot: 'rotate-1' },
+  { name: 'Node.js', icon: 'dns', rot: '-rotate-1' },
+  { name: 'Python', icon: 'terminal', rot: 'rotate-2' },
+  { name: 'Tailwind CSS', icon: 'brush', rot: '-rotate-2' },
+  { name: 'Git', icon: 'account_tree', rot: 'rotate-1' },
+  { name: 'Docker', icon: 'deployed_code', rot: '-rotate-1' },
+];
+---
+
+<section id="tech-stack" class="mb-16 md:mb-24 max-w-5xl animate-on-scroll delay-100 relative scroll-mt-28">
+  <h2 class="font-headline-md text-xl sm:text-2xl md:text-3xl text-primary rotate-1 mb-6 sm:mb-8 relative inline-block font-bold">
+    My Tech Stack
+    <svg class="absolute -bottom-2 left-0 w-full h-3 text-secondary pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 10">
+      <path class="opacity-60" d="M0,5 Q50,0 100,5" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+    </svg>
+  </h2>
+
+  <!-- Responsive Marquee -->
+  <div
+    class="flex overflow-hidden marquee-wrapper w-full relative py-1"
+    style="-webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);"
+  >
+    <!-- Stream 1 -->
+    <div class="flex shrink-0 animate-marquee whitespace-nowrap gap-4 sm:gap-6 md:gap-8 py-3 pr-4 sm:pr-6 md:pr-8">
+      {skills.map((skill) => (
+        <div
+          class={`px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 hand-drawn-border border-primary text-primary font-label-sm text-xs sm:text-sm ${skill.rot} bg-surface-container-lowest/80 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] flex items-center gap-1.5 sm:gap-2 hover:scale-105 active:scale-110 active:-translate-y-0.5 active:rotate-0 transition-transform duration-200 cursor-default select-none`}
+        >
+          <span class="material-symbols-outlined text-base sm:text-lg">{skill.icon}</span>
+          <span class="font-semibold">{skill.name}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Stream 2 (Seamless infinite duplicate) -->
+    <div aria-hidden="true" class="flex shrink-0 animate-marquee whitespace-nowrap gap-4 sm:gap-6 md:gap-8 py-3 pr-4 sm:pr-6 md:pr-8">
+      {skills.map((skill) => (
+        <div
+          class={`px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 hand-drawn-border border-primary text-primary font-label-sm text-xs sm:text-sm ${skill.rot} bg-surface-container-lowest/80 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] flex items-center gap-1.5 sm:gap-2 hover:scale-105 active:scale-110 active:-translate-y-0.5 active:rotate-0 transition-transform duration-200 cursor-default select-none`}
+        >
+          <span class="material-symbols-outlined text-base sm:text-lg">{skill.icon}</span>
+          <span class="font-semibold">{skill.name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TechStack from '../components/TechStack.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+---
+
+<Layout title="Muhammed Jisil — Full-Stack Developer Portfolio">
+  <!-- Sticky Working Header -->
+  <Header />
+
+  <!-- Main Notebook Canvas with Balanced Left/Right Spacing -->
+  <main class="flex-grow w-full max-w-5xl mx-auto pl-[36px] sm:pl-[52px] md:pl-[104px] pr-5 sm:pr-8 md:pr-12 py-6 sm:py-8 md:py-12 content-area">
+    <!-- Hero Section -->
+    <Hero />
+
+    <!-- Tech Stack Infinite Marquee -->
+    <TechStack />
+
+    <!-- About Section -->
+    <About />
+
+    <!-- Services / Stack Tools Section -->
+    <Services />
+
+    <!-- Selected Works Preview Section (4 Projects) -->
+    <Projects />
+
+    <!-- Interactive Web3Forms Contact Note -->
+    <Contact />
+  </main>
+
+  <!-- Notebook Footer -->
+  <Footer />
+
+  <!-- Floating Calling & WhatsApp Action Buttons -->
+  <FloatingActions />
+</Layout>
