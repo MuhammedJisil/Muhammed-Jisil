@@ -57,22 +57,22 @@ const {
               }
             });
           },
-          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
         );
 
         revealEls.forEach((el) => revealObserver.observe(el));
 
-        // Ensure hero/above-the-fold sections appear immediately on load
+        // Ensure hero/above-the-fold sections appear smoothly on load
         requestAnimationFrame(() => {
           revealEls.forEach((el) => {
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.92) {
+            if (rect.top < window.innerHeight * 0.9) {
               el.classList.add('is-visible');
             }
           });
         });
 
-        // Mobile & touch scroll-focus: trigger hover-like sketchbook pop as cards pass the viewport center
+        // Mobile & touch scroll-focus: gently glide cards into focus near viewport center
         const cardEls = document.querySelectorAll('.sketch-card');
         if (cardEls.length > 0) {
           const focusObserver = new IntersectionObserver(
@@ -81,11 +81,43 @@ const {
                 entry.target.classList.toggle('in-focus', entry.isIntersecting);
               });
             },
-            { threshold: 0.35, rootMargin: '-18% 0px -18% 0px' }
+            { threshold: 0.4, rootMargin: '-22% 0px -22% 0px' }
           );
 
           cardEls.forEach((card) => focusObserver.observe(card));
         }
+
+        // Silky, unhurried smooth scrolling for in-page anchor links
+        const easeInOutCubic = (t: number) =>
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+            const startY = window.scrollY;
+            const targetTop = target.getBoundingClientRect().top + startY;
+            const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+            const endY = Math.max(0, targetTop - offset);
+            const distance = endY - startY;
+            const duration = Math.min(1100, Math.max(650, Math.abs(distance) * 0.45));
+            let startTime: number | null = null;
+
+            const step = (now: number) => {
+              if (startTime === null) startTime = now;
+              const elapsed = now - startTime;
+              const progress = Math.min(1, elapsed / duration);
+              window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+              if (progress < 1) requestAnimationFrame(step);
+            };
+
+            requestAnimationFrame(step);
+          });
+        });
       }
     </script>
   </body>

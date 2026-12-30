@@ -7,6 +7,7 @@ import attarImg from '../assets/attar.webp';
 import rangewayImg from '../assets/rangeway.webp';
 import ashiqImg from '../assets/ashiq.webp';
 import amaniImg from '../assets/amani.webp';
+import trail9Img from '../assets/trail9.webp';
 
 const projects = [
   {
@@ -69,6 +70,17 @@ const projects = [
     badge: 'Live',
     link: 'https://amani-zeta.vercel.app/',
   },
+  {
+    title: 'Trail 9ine Creative Agency',
+    description: 'A website for a creative media and brand growth agency focused on high-impact video, social strategy, and digital marketing, featuring a bold dark look with showreel and strategy call booking.',
+    image: trail9Img,
+    tags: ['Web Design', 'Responsive', 'Branding'],
+    rotation: 'rotate-0 sm:-rotate-1 hover:-translate-y-1',
+    tapePos: 'left-6 sm:left-8 w-14 sm:w-16 h-5 sm:h-6 tape',
+    badge: 'Live',
+    link: 'https://trail9.vercel.app/',
+    mobileOnly: true,
+  },
 ];
 ---
 
@@ -88,7 +100,7 @@ const projects = [
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
     {projects.map((proj, index) => (
       <div
-        class={`sketch-card bg-surface-container-lowest p-4 sm:p-5 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] ${proj.rotation} transition-all duration-300 relative group`}
+        class={`sketch-card bg-surface-container-lowest p-4 sm:p-5 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] ${proj.rotation} ${proj.mobileOnly ? 'md:hidden' : ''} transition-all duration-300 relative group`}
         style={`--focus-rotate: ${index % 2 === 0 ? '-0.6deg' : '0.6deg'};`}
       >
         <!-- Tape Element -->
