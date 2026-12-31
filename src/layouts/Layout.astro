@@ -7,14 +7,22 @@ interface Props {
 }
 
 const {
-  title = "Muhammed Jisil — Full-Stack Developer Portfolio",
-  description = "A tactile, analog notebook-style portfolio of Muhammed Jisil showcasing full-stack engineering, clean code, and scalable systems."
+  title = "Muhammed Jisil — Full-Stack Developer & Web Engineer in Kerala",
+  description = "Portfolio of Muhammed Jisil, a full-stack developer based in Kerala, India building fast websites, custom software, ERP & CRM systems with React, Next.js, Astro, and Node.js."
 } = Astro.props;
 ---
 
 <!doctype html>
 <html class="light" lang="en">
   <head>
+    <!-- Google Tag Manager / Google Tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHZKQ72Z"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -22,6 +30,18 @@ const {
     <meta name="description" content={description} />
     <meta name="author" content="Muhammed Jisil" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Muhammed Jisil" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
     <title>{title}</title>
 
     <!-- Google Fonts & Material Symbols -->
