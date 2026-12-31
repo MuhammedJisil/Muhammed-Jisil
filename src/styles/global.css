@@ -79,12 +79,27 @@
 
   body {
     background-color: #f5f2eb;
-    background-image: repeating-linear-gradient(
-      transparent,
-      transparent 23px,
-      rgba(58, 95, 148, 0.16) 23px,
-      rgba(58, 95, 148, 0.16) 24px
-    );
+    background-image:
+      /* Soft left notebook spine crease shading */
+      linear-gradient(
+        90deg,
+        rgba(38, 30, 18, 0.08) 0px,
+        rgba(38, 30, 18, 0.025) 14px,
+        transparent 38px
+      ),
+      /* Ruled notebook blue ink lines */
+      repeating-linear-gradient(
+        transparent,
+        transparent 23px,
+        rgba(58, 95, 148, 0.16) 23px,
+        rgba(58, 95, 148, 0.16) 24px
+      ),
+      /* Subtle warm parchment daylight variation */
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(255, 252, 244, 0.45) 0%,
+        rgba(222, 213, 194, 0.18) 100%
+      );
     background-attachment: local;
     position: relative;
     font-family: var(--font-body-md);
@@ -97,16 +112,40 @@
     box-sizing: border-box;
   }
 
-  /* Notebook Left Red Margin Spine Line */
+  /* Notebook Left Double Red Margin Line */
   body::before {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
     left: 20px;
-    width: 2px;
-    background-color: rgba(186, 26, 26, 0.45);
+    width: 1.5px;
+    background-color: rgba(186, 26, 26, 0.42);
+    box-shadow: 4px 0 0 rgba(186, 26, 26, 0.2);
     z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Realistic Spiral / Binder Punch Holes along left margin (desktop) */
+  body::after {
+    content: '';
+    display: none;
+    position: absolute;
+    top: 40px;
+    bottom: 0;
+    left: 24px;
+    width: 24px;
+    background-image: radial-gradient(
+      circle 9px at 12px 14px,
+      rgba(52, 46, 36, 0.12) 0px,
+      rgba(52, 46, 36, 0.22) 7px,
+      rgba(255, 252, 245, 0.9) 8.5px,
+      rgba(232, 227, 216, 0.96) 9px,
+      transparent 9.5px
+    );
+    background-size: 24px 192px;
+    background-repeat: repeat-y;
+    z-index: 1;
     pointer-events: none;
   }
 
@@ -120,19 +159,34 @@
     body::before {
       left: 72px;
     }
+    body::after {
+      display: block;
+    }
     body {
-      background-image: repeating-linear-gradient(
-        transparent,
-        transparent 23px,
-        rgba(58, 95, 148, 0.3) 23px,
-        rgba(58, 95, 148, 0.3) 24px
-      );
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(38, 30, 18, 0.1) 0px,
+          rgba(38, 30, 18, 0.03) 22px,
+          transparent 56px
+        ),
+        repeating-linear-gradient(
+          transparent,
+          transparent 23px,
+          rgba(58, 95, 148, 0.28) 23px,
+          rgba(58, 95, 148, 0.28) 24px
+        ),
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(255, 252, 244, 0.45) 0%,
+          rgba(222, 213, 194, 0.2) 100%
+        );
     }
   }
 }
 
 .paper-texture {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.075'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
   pointer-events: none;
   position: fixed;
@@ -142,27 +196,101 @@
 
 .hand-drawn-border {
   border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  border: 2px solid #1a1c1c;
+  border: 2px solid #22201d;
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(38, 30, 18, 0.03) 100%
+  );
 }
 
 .hand-drawn-border-sm {
   border-radius: 255px 10px 225px 10px / 10px 225px 10px 255px;
-  border: 1.5px solid #1a1c1c;
+  border: 1.5px solid #22201d;
+}
+
+/* Realistic Sticky Note with slight adhesive band & lifted bottom curl */
+.sticky-note {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(218, 185, 70, 0.22) 0%,
+      rgba(254, 243, 199, 0.0) 14%,
+      rgba(254, 243, 199, 0.0) 80%,
+      rgba(196, 160, 48, 0.14) 100%
+    ),
+    #fef3c7;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.06),
+    5px 6px 0px 0px rgba(0, 0, 0, 0.1),
+    0 12px 18px -10px rgba(52, 40, 12, 0.28);
+}
+
+@media (min-width: 768px) {
+  .sticky-note {
+    box-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.06),
+      7px 8px 0px 0px rgba(0, 0, 0, 0.12),
+      0 16px 24px -12px rgba(52, 40, 12, 0.3);
+  }
+}
+
+.tape,
+.tape-alt {
+  /* Warm translucent masking-tape base + subtle glossy crinkle sheen + paper grain */
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.05) 35%,
+      rgba(235, 226, 200, 0.12) 55%,
+      rgba(255, 255, 255, 0.28) 78%,
+      rgba(230, 220, 192, 0.15) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(160, 148, 120, 0.04) 0px,
+      rgba(160, 148, 120, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(246, 239, 218, 0.72) 15%,
+      rgba(242, 234, 210, 0.68) 85%,
+      rgba(220, 210, 182, 0.52) 100%
+    );
+  backdrop-filter: blur(1.2px);
+  -webkit-backdrop-filter: blur(1.2px);
+  /* Subtle torn-edge highlight + soft contact shadow following the ripped shape */
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(150, 138, 110, 0.25);
+  filter: drop-shadow(0 2px 2px rgba(26, 28, 28, 0.16)) drop-shadow(0 1px 0 rgba(26, 28, 28, 0.08));
 }
 
 .tape {
-  background-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transform: rotate(-2deg);
-  clip-path: polygon(0 0, 100% 5%, 95% 100%, 5% 95%);
-  backdrop-filter: blur(1px);
+  transform: rotate(-2.5deg);
+  /* Hand-torn jagged left & right ends */
+  clip-path: polygon(
+    2% 0%, 97% 2%,
+    100% 18%, 96% 32%, 99% 52%, 95% 69%, 98% 86%, 96% 98%,
+    3% 100%,
+    0% 82%, 4% 64%, 1% 45%, 3% 26%, 0% 11%
+  );
 }
 
 .tape-alt {
-  background-color: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transform: rotate(2.5deg);
-  clip-path: polygon(3% 0%, 98% 3%, 100% 97%, 0% 95%);
+  background-color: rgba(244, 236, 212, 0.42);
+  transform: rotate(3deg);
+  /* Distinct ripped pattern so cards don't look copy-pasted */
+  clip-path: polygon(
+    1% 3%, 98% 0%,
+    97% 16%, 100% 35%, 95% 55%, 99% 74%, 96% 97%,
+    2% 99%,
+    4% 80%, 0% 62%, 3% 42%, 0% 22%
+  );
 }
 
 .content-area {

@@ -58,7 +58,7 @@ const {
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+          { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
         );
 
         revealEls.forEach((el) => revealObserver.observe(el));
@@ -67,7 +67,7 @@ const {
         requestAnimationFrame(() => {
           revealEls.forEach((el) => {
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.9) {
+            if (rect.top < window.innerHeight * 0.96) {
               el.classList.add('is-visible');
             }
           });
@@ -88,9 +88,52 @@ const {
           cardEls.forEach((card) => focusObserver.observe(card));
         }
 
-        // Silky, unhurried smooth scrolling for in-page anchor links
-        const easeInOutCubic = (t: number) =>
-          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        // Instant-start, silky smooth scroll helper (avoids fighting CSS scroll-behavior: smooth)
+        let activeScrollRaf: number | null = null;
+        const cancelScroll = () => {
+          if (activeScrollRaf !== null) {
+            cancelAnimationFrame(activeScrollRaf);
+            activeScrollRaf = null;
+          }
+        };
+
+        window.addEventListener('wheel', cancelScroll, { passive: true });
+        window.addEventListener('touchstart', cancelScroll, { passive: true });
+
+        const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+        const smoothScrollTo = (endY: number) => {
+          cancelScroll();
+          if (prefersReducedMotion) {
+            window.scrollTo({ top: endY, behavior: 'instant' as ScrollBehavior });
+            return;
+          }
+
+          const startY = window.scrollY;
+          const distance = endY - startY;
+          if (Math.abs(distance) < 2) return;
+
+          const duration = Math.min(750, Math.max(400, Math.abs(distance) * 0.35));
+          let startTime: number | null = null;
+
+          const step = (now: number) => {
+            if (startTime === null) startTime = now;
+            const progress = Math.min(1, (now - startTime) / duration);
+            window.scrollTo({
+              top: startY + distance * easeOutCubic(progress),
+              behavior: 'instant' as ScrollBehavior,
+            });
+            if (progress < 1) {
+              activeScrollRaf = requestAnimationFrame(step);
+            } else {
+              activeScrollRaf = null;
+            }
+          };
+
+          activeScrollRaf = requestAnimationFrame(step);
+        };
+
+        (window as any).__smoothScrollTo = smoothScrollTo;
 
         document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
           anchor.addEventListener('click', (e) => {
@@ -100,23 +143,9 @@ const {
             if (!target) return;
 
             e.preventDefault();
-            const startY = window.scrollY;
-            const targetTop = target.getBoundingClientRect().top + startY;
+            const targetTop = target.getBoundingClientRect().top + window.scrollY;
             const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-            const endY = Math.max(0, targetTop - offset);
-            const distance = endY - startY;
-            const duration = Math.min(1100, Math.max(650, Math.abs(distance) * 0.45));
-            let startTime: number | null = null;
-
-            const step = (now: number) => {
-              if (startTime === null) startTime = now;
-              const elapsed = now - startTime;
-              const progress = Math.min(1, elapsed / duration);
-              window.scrollTo(0, startY + distance * easeInOutCubic(progress));
-              if (progress < 1) requestAnimationFrame(step);
-            };
-
-            requestAnimationFrame(step);
+            smoothScrollTo(Math.max(0, targetTop - offset));
           });
         });
       }

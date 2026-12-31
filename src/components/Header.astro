@@ -1,25 +1,39 @@
 ---
-// Header.astro - Clean sticky header for Muhammed Jisil with Resume download and Let's Chat actions
+// Header.astro - Floating sketchbook header for Muhammed Jisil with logo, Resume download, and Let's Chat actions
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.png';
 import SocialIcon from './SocialIcon.astro';
 ---
 
 <nav
   id="main-nav"
-  class="bg-[#f5f2eb]/90 text-primary font-headline-md w-full top-0 sticky border-b-2 border-outline-variant/60 bg-surface-container-lowest/80 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] z-40 transition-all duration-200"
+  class="fixed top-2.5 sm:top-3 left-3 right-3 sm:left-4 sm:right-4 max-w-5xl mx-auto bg-[#f5f2eb]/92 text-primary font-headline-md hand-drawn-border backdrop-blur-md shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] z-40 transition-all duration-300"
 >
   <div
-    class="flex justify-between items-center w-full max-w-5xl mx-auto pl-[36px] sm:pl-[52px] md:pl-[104px] pr-5 sm:pr-8 md:pr-12 py-3 sm:py-3.5 gap-4"
+    class="flex justify-between items-center w-full px-3 sm:px-5 md:px-6 py-2 sm:py-2.5 gap-2 sm:gap-4"
   >
     <!-- Brand Logo / Name -->
     <a
       href="#hero"
-      class="flex flex-col group select-none"
+      class="flex items-center gap-2 sm:gap-2.5 group select-none min-w-0"
     >
-      <span class="font-headline-lg-mobile md:font-headline-lg text-lg sm:text-2xl font-extrabold text-on-background -rotate-1 tracking-tight group-hover:rotate-0 transition-transform truncate">
-        Muhammed Jisil
+      <span class="w-8 h-8 sm:w-10 sm:h-10 bg-primary hand-drawn-border-sm p-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.18)] -rotate-2 group-hover:rotate-0 transition-transform duration-200 flex-shrink-0 flex items-center justify-center">
+        <Image
+          src={logoImg}
+          alt="MJ Logo"
+          width={64}
+          height={64}
+          loading="eager"
+          class="w-full h-full object-contain"
+        />
       </span>
-      <span class="font-label-sm text-[10px] sm:text-xs text-on-surface-variant/70 -mt-1 font-normal tracking-wide">
-        My Sketchbook
+      <span class="flex flex-col min-w-0">
+        <span class="font-headline-lg-mobile md:font-headline-lg text-sm sm:text-xl font-extrabold text-on-background -rotate-1 tracking-tight group-hover:rotate-0 transition-transform truncate">
+          Muhammed Jisil
+        </span>
+        <span class="hidden sm:block font-label-sm text-[10px] sm:text-xs text-on-surface-variant/70 -mt-1 font-normal tracking-wide">
+          My Sketchbook
+        </span>
       </span>
     </a>
 
@@ -63,12 +77,12 @@ import SocialIcon from './SocialIcon.astro';
     </div>
 
     <!-- Quick Action Buttons: Download Resume & Let's Chat -->
-    <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+    <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
       <!-- Download Resume Button -->
       <a
         href="/resume.pdf"
         download="Muhammed_Jisil_Resume.pdf"
-        class="px-3 sm:px-4 py-1.5 sm:py-2 bg-surface-container-low text-primary border border-primary/40 font-bold tracking-tight rounded-sm hover:-translate-y-0.5 hover:border-primary hover:shadow-[2px_2px_0px_0px_rgba(30,30,30,0.4)] active:scale-95 transition-all duration-200 hand-drawn-border-sm text-xs sm:text-sm inline-flex items-center gap-1.5 rotate-1"
+        class="px-2.5 sm:px-4 py-1.5 sm:py-2 bg-surface-container-low text-primary border border-primary/40 font-bold tracking-tight rounded-sm hover:-translate-y-0.5 hover:border-primary hover:shadow-[2px_2px_0px_0px_rgba(30,30,30,0.4)] active:scale-95 transition-all duration-200 hand-drawn-border-sm text-[11px] sm:text-sm inline-flex items-center gap-1 sm:gap-1.5 rotate-1"
         title="Download Muhammed Jisil's Resume"
       >
         <SocialIcon name="download" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
@@ -78,7 +92,7 @@ import SocialIcon from './SocialIcon.astro';
       <!-- Let's Chat CTA -->
       <a
         href="#contact"
-        class="px-3.5 sm:px-5 py-1.5 sm:py-2 bg-primary text-on-primary font-bold tracking-tight rounded-sm hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(30,30,30,1)] active:scale-95 transition-all duration-200 hand-drawn-border -rotate-1 cursor-pointer text-xs sm:text-sm inline-block"
+        class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-primary text-on-primary font-bold tracking-tight rounded-sm hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(30,30,30,1)] active:scale-95 transition-all duration-200 hand-drawn-border -rotate-1 cursor-pointer text-[11px] sm:text-sm inline-block whitespace-nowrap"
       >
         Let's Chat
       </a>
@@ -92,19 +106,25 @@ import SocialIcon from './SocialIcon.astro';
     const sections = ['hero', 'tech-stack', 'about', 'services', 'projects'];
     
     function updateActiveNav() {
-      const scrollPosition = window.scrollY + 180;
+      // Pick the last section whose top edge has passed the upper reading line
+      // (eliminates gaps between sections that caused it to jump back to "Notes")
+      const triggerY = window.scrollY + 200;
       let currentSection = 'hero';
 
       sections.forEach((id) => {
         const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            currentSection = id;
-          }
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (triggerY >= top) {
+          currentSection = id;
         }
       });
+
+      // When scrolled down to Contact, don't fall back to "Notes" or highlight the wrong item
+      const contactEl = document.getElementById('contact');
+      if (contactEl && triggerY >= contactEl.getBoundingClientRect().top + window.scrollY) {
+        currentSection = '';
+      }
 
       desktopLinks.forEach((link) => {
         const linkNav = link.getAttribute('data-nav');
@@ -119,6 +139,7 @@ import SocialIcon from './SocialIcon.astro';
     }
 
     window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', updateActiveNav, { passive: true });
     updateActiveNav();
   });
 </script>

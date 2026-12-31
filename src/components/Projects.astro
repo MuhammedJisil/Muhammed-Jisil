@@ -84,9 +84,9 @@ const projects = [
 ];
 ---
 
-<section id="projects" class="mb-16 md:mb-24 max-w-5xl animate-on-scroll delay-300 scroll-mt-28 w-full">
+<section id="projects" class="mb-16 md:mb-24 max-w-5xl scroll-mt-28 w-full">
   <!-- Section Title -->
-  <div class="mb-6 sm:mb-8">
+  <div class="mb-6 sm:mb-8 animate-on-scroll">
     <h2 class="font-headline-md text-xl sm:text-2xl md:text-3xl text-primary rotate-1 relative inline-block font-bold">
       A peek at the pages
       <svg class="absolute -bottom-2 left-0 w-full h-3.5 sm:h-4 text-error pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 10">
@@ -100,7 +100,7 @@ const projects = [
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
     {projects.map((proj, index) => (
       <div
-        class={`sketch-card bg-surface-container-lowest p-4 sm:p-5 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] ${proj.rotation} ${proj.mobileOnly ? 'md:hidden' : ''} transition-all duration-300 relative group`}
+        class={`animate-on-scroll sketch-card bg-surface-container-lowest p-4 sm:p-5 hand-drawn-border shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] ${proj.rotation} ${proj.mobileOnly ? 'md:hidden' : ''} transition-all duration-300 relative group`}
         style={`--focus-rotate: ${index % 2 === 0 ? '-0.6deg' : '0.6deg'};`}
       >
         <!-- Tape Element -->
@@ -113,6 +113,7 @@ const projects = [
             alt={`${proj.title} preview`}
             width={640}
             height={416}
+            loading={index < 2 ? 'eager' : 'lazy'}
             class="sketch-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
 
