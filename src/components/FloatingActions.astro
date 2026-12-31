@@ -94,14 +94,16 @@ const phoneUrl = `tel:${phone.replace(/\s+/g, '')}`;
     />
   </svg>
 
-  <span class="material-symbols-outlined text-[15px] sm:text-[17px] leading-none text-primary group-hover:-translate-y-0.5 transition-transform duration-200">
-    arrow_upward
-  </span>
-  <span
-    id="scroll-progress-text"
-    class="font-label-sm text-[8px] sm:text-[9px] font-bold leading-none text-error mt-0.5"
-  >
-    0%
+  <span class="flex flex-col items-center justify-center -translate-y-[2px]">
+    <span class="material-symbols-outlined text-[13px] sm:text-[15px] leading-none text-primary group-hover:-translate-y-0.5 transition-transform duration-200">
+      arrow_upward
+    </span>
+    <span
+      id="scroll-progress-text"
+      class="font-label-sm text-[8px] sm:text-[9px] font-bold leading-none text-error -mt-[1px]"
+    >
+      0%
+    </span>
   </span>
 
   <!-- Tooltip Note -->
