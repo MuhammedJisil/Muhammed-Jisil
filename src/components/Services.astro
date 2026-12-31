@@ -1,22 +1,24 @@
 ---
 // Services.astro - Responsive tactile note cards for services & capabilities
+import Icon from './Icon.astro';
+
 const services = [
   {
-    icon: 'laptop_mac',
+    icon: 'laptop_mac' as const,
     title: 'Website Development',
     description: 'Crafting responsive, high-speed, and SEO-optimized web applications with modern frameworks, pixel-perfect design, and seamless user experiences.',
     rotation: 'rotate-0 sm:-rotate-1 hover:rotate-1',
     tapeClass: 'left-1/2 -translate-x-1/2 w-10 sm:w-12 h-4 sm:h-5 tape',
   },
   {
-    icon: 'smartphone',
+    icon: 'smartphone' as const,
     title: 'App Development',
     description: 'Building cross-platform and mobile applications with intuitive UI, smooth 60fps animations, real-time data sync, and offline capabilities.',
     rotation: 'rotate-0 sm:rotate-2 hover:-rotate-1 mt-3 sm:mt-0',
     tapeClass: 'left-4 sm:left-6 w-10 sm:w-12 h-4 sm:h-5 tape-alt',
   },
   {
-    icon: 'terminal',
+    icon: 'terminal' as const,
     title: 'Custom Software',
     description: 'Engineering tailored backend systems, robust API infrastructure, automated workflows, and scalable software tailored to your exact business logic.',
     rotation: 'rotate-0 sm:-rotate-2 hover:rotate-2 mt-3 sm:mt-0',
@@ -45,9 +47,10 @@ const services = [
         <!-- Tape Element -->
         <div class={`absolute -top-2.5 ${service.tapeClass} z-20`}></div>
 
-        <span class="sketch-icon material-symbols-outlined text-3xl sm:text-4xl mb-3 sm:mb-4 text-primary group-hover:scale-110 transition-transform inline-block">
-          {service.icon}
-        </span>
+        <Icon
+          name={service.icon}
+          class="sketch-icon w-8 h-8 sm:w-9 sm:h-9 mb-3 sm:mb-4 text-primary group-hover:scale-110 transition-transform inline-block"
+        />
         <h3 class="font-bold text-lg sm:text-xl mb-2 font-headline-md text-primary">
           {service.title}
         </h3>

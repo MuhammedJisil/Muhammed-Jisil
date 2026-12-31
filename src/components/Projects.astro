@@ -1,6 +1,7 @@
 ---
 // Projects.astro - Selected works section with 6 sketch preview cards
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import reviveAppImg from '../assets/reviveapp.png';
 import mosqueImg from '../assets/mosque.webp';
 import attarImg from '../assets/attar.webp';
@@ -133,7 +134,7 @@ const projects = [
               aria-label={`View ${proj.title}`}
               {...(proj.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
-              <span class="material-symbols-outlined text-xl">open_in_new</span>
+              <Icon name="open_in_new" class="w-5 h-5" />
             </a>
           )}
         </div>

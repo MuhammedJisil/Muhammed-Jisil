@@ -1,16 +1,18 @@
 ---
 // TechStack.astro - Responsive infinite looping marquee with hand-drawn skill badges
+import Icon from './Icon.astro';
+
 const skills = [
-  { name: 'JavaScript', icon: 'code', rot: 'rotate-1' },
-  { name: 'TypeScript', icon: 'data_object', rot: '-rotate-1' },
-  { name: 'React', icon: 'view_quilt', rot: 'rotate-2' },
-  { name: 'Next.js', icon: 'speed', rot: '-rotate-2' },
-  { name: 'Astro', icon: 'rocket_launch', rot: 'rotate-1' },
-  { name: 'Node.js', icon: 'dns', rot: '-rotate-1' },
-  { name: 'Python', icon: 'terminal', rot: 'rotate-2' },
-  { name: 'Tailwind CSS', icon: 'brush', rot: '-rotate-2' },
-  { name: 'Git', icon: 'account_tree', rot: 'rotate-1' },
-  { name: 'Docker', icon: 'deployed_code', rot: '-rotate-1' },
+  { name: 'JavaScript', icon: 'code' as const, rot: 'rotate-1' },
+  { name: 'TypeScript', icon: 'data_object' as const, rot: '-rotate-1' },
+  { name: 'React', icon: 'view_quilt' as const, rot: 'rotate-2' },
+  { name: 'Next.js', icon: 'speed' as const, rot: '-rotate-2' },
+  { name: 'Astro', icon: 'rocket_launch' as const, rot: 'rotate-1' },
+  { name: 'Node.js', icon: 'dns' as const, rot: '-rotate-1' },
+  { name: 'Python', icon: 'terminal' as const, rot: 'rotate-2' },
+  { name: 'Tailwind CSS', icon: 'brush' as const, rot: '-rotate-2' },
+  { name: 'Git', icon: 'account_tree' as const, rot: 'rotate-1' },
+  { name: 'Docker', icon: 'deployed_code' as const, rot: '-rotate-1' },
 ];
 ---
 
@@ -33,7 +35,7 @@ const skills = [
         <div
           class={`px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 hand-drawn-border border-primary text-primary font-label-sm text-xs sm:text-sm ${skill.rot} bg-surface-container-lowest/80 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] flex items-center gap-1.5 sm:gap-2 hover:scale-105 active:scale-110 active:-translate-y-0.5 active:rotate-0 transition-transform duration-200 cursor-default select-none`}
         >
-          <span class="material-symbols-outlined text-base sm:text-lg">{skill.icon}</span>
+          <Icon name={skill.icon} class="w-4 h-4 sm:w-[18px] sm:h-[18px] flex-shrink-0" />
           <span class="font-semibold">{skill.name}</span>
         </div>
       ))}
@@ -45,7 +47,7 @@ const skills = [
         <div
           class={`px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 hand-drawn-border border-primary text-primary font-label-sm text-xs sm:text-sm ${skill.rot} bg-surface-container-lowest/80 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] flex items-center gap-1.5 sm:gap-2 hover:scale-105 active:scale-110 active:-translate-y-0.5 active:rotate-0 transition-transform duration-200 cursor-default select-none`}
         >
-          <span class="material-symbols-outlined text-base sm:text-lg">{skill.icon}</span>
+          <Icon name={skill.icon} class="w-4 h-4 sm:w-[18px] sm:h-[18px] flex-shrink-0" />
           <span class="font-semibold">{skill.name}</span>
         </div>
       ))}

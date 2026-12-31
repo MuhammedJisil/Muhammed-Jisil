@@ -1,6 +1,7 @@
 ---
 // FloatingActions.astro - Floating WhatsApp and Calling buttons with notebook badge styling
 import SocialIcon from './SocialIcon.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   phone?: string;
@@ -95,9 +96,10 @@ const phoneUrl = `tel:${phone.replace(/\s+/g, '')}`;
   </svg>
 
   <span class="flex flex-col items-center justify-center -translate-y-[2px]">
-    <span class="material-symbols-outlined text-[13px] sm:text-[15px] leading-none text-primary group-hover:-translate-y-0.5 transition-transform duration-200">
-      arrow_upward
-    </span>
+    <Icon
+      name="arrow_upward"
+      class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary group-hover:-translate-y-0.5 transition-transform duration-200"
+    />
     <span
       id="scroll-progress-text"
       class="font-label-sm text-[8px] sm:text-[9px] font-bold leading-none text-error -mt-[1px]"
